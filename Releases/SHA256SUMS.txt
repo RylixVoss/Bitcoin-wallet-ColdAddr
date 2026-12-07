@@ -1,0 +1,4 @@
+1f7891d13481680b6e4714bf1fd7a75284e79d0cc6e3fb49e61277a4c7a5ada5  Releases/Windows/ColdAddr.exe
+efd4463e49d0801677330de6e7a28dcdcade2240520102999ae6158be6da0ef2  Releases/Windows/ColdAddr-windows-x86_64.zip
+cf6d2de4dbce23a3559d5f2e8a3c4bb52d0604d89a74c70dea5cf165bb07d315  Releases/Linux/ColdAddr
+ccf7065205535fd960ad2db63878d55dbb9c711df80ef904ea0cd35fd73fb14d  Releases/Linux/ColdAddr-linux-x86_64.tar.gz
