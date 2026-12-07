@@ -1,0 +1,333 @@
+{\rtf1\ansi\ansicpg936\deff0\nouicompat{\fonttbl{\f0\froman\fcharset0 Times-Bold;}{\f1\froman\fcharset0 Times-Roman;}{\f2\froman\fcharset134 SimSun;}{\f3\fmodern\fcharset0 Courier;}{\f4\fnil\fcharset1 Cambria Math;}{\f5\fnil\fcharset2 Symbol;}}
+{\colortbl ;\red0\green0\blue0;\red0\green0\blue255;}
+{\*\mmathPr\mmathFont4\mwrapIndent1440 }\viewkind4\uc1 
+\pard\sa321\cf1\b\f0\fs48\lang2052 ColdAddr \emdash  User Manual\b0\f1\fs24\par
+
+\pard\sa240 ColdAddr is an offline Bitcoin \f2 walle and \f1 receiving-address and generation and management tool built around privacy protection, extreme security, zero third-party trust, and an attack surface entirely under your own control.\par
+It follows a non-custodial, offline, zero-telemetry, and fully open-source design philosophy. Users do not need to depend on third-party wallet services or cloud infrastructure. Anyone can inspect the source code, independently build the application, and develop and build a dedicated wallet storage service according to their own requirements.\par
+
+\pard\par
+
+\pard\sa321\b\f0\fs48 Core Privacy and Security Architecture\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr's security architecture focuses on local key processing, native memory protection, secure mnemonic destruction and erasure, operating-system process hardening, and minimal wallet-data storage.\par
+
+\pard\sa298\b\f0\fs36 1. Offline Operation and Privacy Protection\par
+\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl\qc\fs24 Design\cell Implementation\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl\b0\f1 Non-custodial architecture\cell Users retain their own mnemonic; no custodial service is required\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl Offline operation\cell No connection to Bitcoin nodes or third-party wallet servers\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl Local key processing\cell Mnemonic generation and address derivation are performed locally\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl Zero telemetry\cell No active transmission of usage data or telemetry to external services\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl No account system\cell No account registration or third-party identity binding\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl Local data storage\cell Wallet data remains on the user's own device\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl Open-source code\cell Supports public inspection, independent builds, and modification\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl Independent extensibility\cell Developers can build dedicated wallet storage services from the project source\cell\row 
+\pard\sa298\b\f0\fs36 2. Mnemonic and Seed Secure Destruction / Erasure\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr implements a dedicated sensitive-memory handling process for the mnemonic and seed.\par
+\b\f0 Generation and processing:\b0\f1\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720 Generates wallet entropy using the operating system's cryptographically secure random number generator.\par
+{\pntext\f5\'B7\tab}Generates a 24-word English mnemonic according to BIP39.\par
+{\pntext\f5\'B7\tab}Processes the mnemonic and seed in protected native-memory regions.\par
+{\pntext\f5\'B7\tab}Displays the mnemonic only in the local terminal during wallet creation for handwritten backup.\par
+{\pntext\f5\'B7\tab}Requires explicit user confirmation that the mnemonic backup has been completed.\par
+
+\pard\sa240\b\f0 Securely wipe / Secure destruction and erasure\b0\f1\par
+After the user confirms the backup, ColdAddr securely wipes the mnemonic and seed from protected memory using native memory-zeroization mechanisms, destroying the sensitive data.\par
+\b\f0 Destroy sensitive data\b0\f1\par
+After secure destruction and erasure, the mnemonic and seed are not retained as wallet data in \f3\fs26 wallet.json\f1\fs24 .\par
+
+\pard\sa280\b\f0\fs28 Mnemonic Secure Destruction / Erasure Process\par
+
+\pard\b0\f3\fs26 Generate a 24-word English mnemonic\par
+                 \f4\u8595?\f3\par
+Process in protected native memory\par
+                 \f4\u8595?\f3\par
+Display mnemonic in the local terminal\par
+                 \f4\u8595?\f3\par
+User writes down the backup\par
+                 \f4\u8595?\f3\par
+User confirms Backup done\par
+                 \f4\u8595?\f3\par
+Securely wipe\par
+                 \f4\u8595?\f3\par
+Destroy sensitive data\par
+                 \f4\u8595?\f3\par
+Continue with fingerprint and wallet-file creation\par
+
+\pard\sa298\b\f0\fs36 3. Linux Native Memory and Process Security\par
+
+\pard\sa240\b0\f1\fs24 The Linux implementation uses native operating-system memory-management and process-control mechanisms to manage the memory regions containing sensitive data.\par
+\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl\qc\b\f0 Native mechanism\cell Implementation\cell Security purpose\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl\b0\f1 Memory Mapping\cell\f3\fs26 mmap\f1\fs24\cell Establishes a dedicated native memory region\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Memory Locking\cell\f3\fs26 mlock\f1\fs24\cell Locks sensitive memory pages\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Secure Memory Wipe\cell\f3\fs26 explicit_bzero\f1\fs24\cell Explicitly zeroizes sensitive memory\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Memory Dump Exclusion\cell\f3\fs26 MADV_DONTDUMP\f1\fs24\cell Excludes designated memory regions from core dumps\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Core Dump Restriction\cell\f3\fs26 RLIMIT_CORE = 0\f1\fs24\cell Disables process core dump file generation\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Process Dumpability Control\cell\f3\fs26 PR_SET_DUMPABLE = 0\f1\fs24\cell Disables normal process dumpability\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Privilege Escalation Restriction\cell\f3\fs26 PR_SET_NO_NEW_PRIVS = 1\f1\fs24\cell Restricts future privilege gains through \f3\fs26 execve\f1\fs24\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Default File Permission Hardening\cell\f3\fs26 umask(077)\f1\fs24\cell Restricts default permissions on newly created files\cell\row 
+\pard\sa240 Together, these mechanisms address native memory allocation, memory locking, sensitive-data zeroization, memory-dump controls, process security attributes, and file-permission management.\par
+
+\pard\sa298\b\f0\fs36 4. Windows Native Memory and Cryptographic Random Number Protection\par
+
+\pard\sa240\b0\f1\fs24 The Windows implementation uses native Windows system interfaces for sensitive-memory handling and random-number generation.\par
+\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl\qc\b\f0 Native mechanism\cell Implementation\cell Security purpose\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl\b0\f1 Native Memory Locking\cell\f3\fs26 VirtualLock\f1\fs24\cell Locks memory pages containing sensitive data\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Native Memory Unlocking\cell\f3\fs26 VirtualUnlock\f1\fs24\cell Manages the state of locked memory pages\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Secure Memory Wipe\cell Byte-by-byte overwriting of the native memory buffer\cell Zeroizes sensitive data\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl Cryptographic Random Number Generation\cell\f3\fs26 BCryptGenRandom\f1\fs24\cell Uses the native Windows cryptographic random-number generation interface\cell\row 
+\pard\sa240 The Windows implementation directly uses native system interfaces for memory locking and cryptographic random-number generation. The mnemonic and seed are processed in protected memory regions, followed by secure destruction and erasure after user confirmation.\par
+
+\pard\sa298\b\f0\fs36 5. Minimal Wallet Data Storage\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr limits persistent wallet data to the information required for address management.\par
+\f3\fs26 wallet.json\f1\fs24  contains:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720 Wallet format version\par
+{\pntext\f5\'B7\tab}Bitcoin network information\par
+{\pntext\f5\'B7\tab}BIP84 derivation path\par
+{\pntext\f5\'B7\tab}100 public receiving addresses\par
+{\pntext\f5\'B7\tab}Current address index\par
+
+\pard\sa240 It does not store the mnemonic, seed, or private keys.\par
+
+\pard\sa298\b\f0\fs36 6. SHA-256 Wallet Identity Fingerprint\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr calculates a SHA-256 wallet identity fingerprint from:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720 Wallet format version\par
+{\pntext\f5\'B7\tab}Bitcoin network\par
+{\pntext\f5\'B7\tab}Address derivation path\par
+{\pntext\f5\'B7\tab}The ordered list of 100 receiving addresses\par
+
+\pard\sa240 Users can back up this fingerprint separately and use it to verify wallet identity and the address list when reopening the wallet.\par
+
+\pard\sa298\b\f0\fs36 7. Cross-Platform Security Engineering and Validation\par
+
+\pard\sa240\b0\f1\fs24 The project adopts a layered security architecture that integrates operating-system-native memory protection, cryptographically secure random-number generation, secure destruction and erasure of sensitive data, process security hardening, and minimal persistent wallet-data storage into a unified security design.\par
+To accommodate the underlying mechanisms of different operating systems, Linux and Windows use native security interfaces specifically adapted to their respective platforms. Each implementation undergoes independent implementation reviews and dedicated validation to verify that its platform-specific security mechanisms operate as intended.\par
+\b\f0 Cross-Platform Security Validation Results\b0\f1\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720\b\f0 Linux: 49 rounds of security validation completed.\b0\f1\par
+{\pntext\f5\'B7\tab}\b\f0 Windows: 35 rounds of security validation completed.\b0\f1\par
+
+\pard\sa240 Testing covers wallet address management, wallet creation workflows, native memory handling, wallet-file storage, fingerprint verification, process security configuration, and Windows memory protection.\par
+
+\pard\par
+
+\pard\sa321\b\f0\fs48 1. Project Overview\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr uses the following Bitcoin standards:\par
+\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl\qc\b\f0 Standard\cell Purpose\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl\b0\f1 BIP39\cell Generate a 24-word English mnemonic\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl BIP32\cell Hierarchical deterministic key derivation\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl BIP84\cell Generate Native SegWit receiving addresses\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl Bitcoin Mainnet\cell Bitcoin mainnet only\cell\row 
+\pard\sa240 Each wallet contains 100 sequentially derived Bitcoin receiving addresses.\par
+The addresses use the Bech32 format and normally begin with \f3\fs26 bc1q\f1\fs24 .\par
+Derivation path:\par
+\f3\fs26 m/84'/0'/0'/0/i\f1\fs24\par
+Where \f3\fs26 i\f1\fs24  is the address index, ranging from \f3\fs26 0\f1\fs24  to \f3\fs26 99\f1\fs24 .\par
+
+\pard\sa321\b\f0\fs48 2. First-Time Wallet Creation\par
+
+\pard\sa240\b0\f1\fs24 Launch ColdAddr.\par
+
+\pard\f3\fs26 ColdAddr\par
+Get new wallet? [Y/N]:\par
+
+\pard\sa240\f1\fs24 Enter \f3\fs26 Y\f1\fs24  to create a new wallet.\par
+
+\pard\sa298\b\f0\fs36 Step 1: Back Up Your Mnemonic\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr generates and displays 24 English words.\par
+Write down all 24 words by hand, in the exact order displayed.\par
+The application then asks:\par
+
+\pard\f3\fs26 Backup done? [Y/N]:\par
+
+\pard\sa240\f1\fs24 After completing your handwritten backup, enter \f3\fs26 Y\f1\fs24 .\par
+ColdAddr then securely wipes the mnemonic and seed from protected memory, destroying the sensitive data.\par
+
+\pard\sa298\b\f0\fs36 Step 2: Back Up Your Wallet Fingerprint\par
+
+\pard\sa240\b0\f1\fs24 The application displays:\par
+
+\pard\f3\fs26 Wallet identity fingerprint (SHA-256)\par
+
+\pard\sa240\f1\fs24 This is the wallet identity verification code.\par
+Write down the complete 64-character hexadecimal string and store it separately from your mnemonic.\par
+The application then asks:\par
+
+\pard\f3\fs26 Fingerprint backed up? [Y/N]:\par
+
+\pard\sa240\f1\fs24 Enter \f3\fs26 Y\f1\fs24  after confirming that the fingerprint has been recorded.\par
+The application then saves the wallet file.\par
+
+\pard\sa298\b\f0\fs36 Step 3: Open Your Wallet\par
+
+\pard\sa240\b0\f1\fs24 After creation, the application enters the wallet-opening process:\par
+
+\pard\f3\fs26 Open wallet? [Y/N]:\par
+
+\pard\sa240\f1\fs24 Enter \f3\fs26 Y\f1\fs24 , then provide your previously recorded wallet fingerprint.\par
+After successful verification, your first receiving address is displayed.\par
+
+\pard\sa321\b\f0\fs48 3. Daily Use\par
+
+\pard\sa240\b0\f1\fs24 The wallet interface looks similar to:\par
+
+\pard\f3\fs26 Address #0\par
+bc1q...\par
+\par
+next / exit:\par
+\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl\qc\b\f0\fs24 Input\cell Action\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl\b0\f3\fs26 next\f1\fs24\cell Get the next receiving address\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000 
+\pard\intbl\f3\fs26 exit\f1\fs24\cell Exit the wallet\cell\row 
+\pard\sa240 ColdAddr saves the address index before displaying an address.\par
+For example:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720 The first address is \f3\fs26 Address #0\f1\fs24 .\par
+{\pntext\f5\'B7\tab}Entering \f3\fs26 next\f1\fs24  displays \f3\fs26 Address #1\f1\fs24 .\par
+{\pntext\f5\'B7\tab}Restarting the wallet continues from the next index.\par
+
+\pard\sa240 This prevents an already allocated address from being automatically reissued after an unexpected program interruption.\par
+If the application stops after saving the index but before displaying the address, that address may be skipped. This is an intentional design choice to prevent duplicate allocation.\par
+The current version pre-generates exactly 100 addresses, numbered \f3\fs26 0\endash 99\f1\fs24 . After all addresses have been allocated, the application displays \f3\fs26 No addresses left.\f1\fs24 .\par
+
+\pard\sa321\b\f0\fs48 4. BIP44 Gap Limit: Address Recovery Scanning\par
+
+\pard\sa240\b0\f1\fs24 BIP44 defines a default address gap limit of \b\f0 20 consecutive unused addresses\b0\f1 .\par
+Wallet recovery software normally scans receiving addresses in order. When it encounters 20 consecutive addresses with no transaction history, it generally stops scanning.\par
+
+\pard\sa298\b\f0\fs36 Example\par
+\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl\qc\fs24 Address\cell Transaction history\cell Status\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl\b0\f1 #0\cell None\cell Unused\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl #1\cell None\cell Unused\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl #2\cell None\cell Unused\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl ...\cell ...\cell ...\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl #19\cell None\cell Unused\cell\row\trowd\trgaph108\trleft-108\trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\cellx2000\cellx4000\cellx6000 
+\pard\intbl #20\cell Exists\cell Received BTC\cell\row 
+\pard\sa240 During recovery, the software scans from address #0.\par
+When it finds 20 consecutive unused addresses, from #0 through #19, the default gap-limit scan may stop. As a result, address #20 may not be discovered automatically.\par
+The funds remain associated with their corresponding Bitcoin blockchain address. Using the correct mnemonic and derivation path, later addresses can be discovered by increasing the recovery software's gap limit or extending its scan range.\par
+
+\pard\sa298\b\f0\fs36 Definition of an Unused Address\par
+
+\pard\sa240\b0\f1\fs24 Unused means that an address has no transaction history, not simply that its current balance is zero.\par
+For example, an address that previously received BTC and later sent all of it elsewhere still has transaction history.\par
+
+\pard\sa298\b\f0\fs36 ColdAddr's Address Gap Reminder\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr does not connect to the Bitcoin network and therefore does not query address transaction histories.\par
+When the address index reaches 20, the application displays a recovery-scanning reminder to help users manage consecutive address allocation.\par
+\b\f0 Recommendations:\b0\f1\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720 Avoid allocating large numbers of consecutive addresses that you do not intend to use.\par
+{\pntext\f5\'B7\tab}Keep a record of the receiving addresses you actually use.\par
+{\pntext\f5\'B7\tab}When using more than 20 consecutive addresses, choose recovery software that supports a configurable gap limit or extended scanning.\par
+{\pntext\f5\'B7\tab}Use the correct Bitcoin network and BIP84 derivation path during recovery.\par
+
+\pard\sa321\b\f0\fs48 5. Wallet File and SHA-256 Fingerprint\par
+
+\pard\sa240\b0\f1\fs24 Default wallet file locations:\par
+Linux:\par
+\f3\fs26 ~/.local/share/ColdAddr/wallet.json\f1\fs24\par
+Windows:\par
+\f3\fs26 %LOCALAPPDATA%\\ColdAddr\\wallet.json\f1\fs24\par
+\f3\fs26 wallet.json\f1\fs24  stores the wallet format version, network information, derivation path, 100 public receiving addresses, and current address index.\par
+The wallet identity fingerprint is calculated from the wallet format version, network, derivation path, and ordered receiving-address list. It is used to verify wallet identity and the address list.\par
+
+\pard\sa321\b\f0\fs48 6. Wallet Recovery and Bitcoin Spending\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr is designed for offline receiving-address generation and management. It does not handle online transactions or Bitcoin transfers.\par
+\b\f0 When you need to send Bitcoin, import your ColdAddr mnemonic into another secure and compatible wallet application to restore access to your funds.\b0\f1\par
+A one-time transfer is recommended:\par
+
+\pard\fi-720\li720\sa240\tx220\tx720\kerning1\tab 1\tab\kerning0 In a compatible wallet application, select \b\f0 Existing Wallet (Import / Recover Existing Wallet)\b0\f1 .\par
+\kerning1\tab 2\tab\kerning0 Select \b\f0 24-word mnemonic\b0\f1 .\par
+\kerning1\tab 3\tab\kerning0 Enter the complete 24-word English mnemonic generated by ColdAddr and restore the wallet.\par
+\kerning1\tab 4\tab\kerning0 Select \b\f0 Bitcoin Mainnet\b0\f1 .\par
+\kerning1\tab 5\tab\kerning0 Select the \b\f0 BIP39 English mnemonic\b0\f1  standard.\par
+\kerning1\tab 6\tab\kerning0 Select \b\f0 BIP84 Native SegWit\b0\f1  derivation.\par
+\kerning1\tab 7\tab\kerning0 Use the following address derivation path:\par
+
+\pard\sa240\f3\fs26 m/84'/0'/0'/0/i\f1\fs24\par
+The current ColdAddr implementation uses the standard BIP39 mnemonic without an additional BIP39 Passphrase.\par
+
+\pard\sa298\b\f0\fs36 Recommended Fund Management\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720\b0\f1\fs24 Confirm that the restored wallet correctly recognizes your original receiving addresses and funds.\par
+{\pntext\f5\'B7\tab}It is recommended to transfer all BTC from the original wallet in one operation to a completely new wallet address.\par
+{\pntext\f5\'B7\tab}Generate a completely new mnemonic for the new wallet instead of continuing to use the old ColdAddr mnemonic.\par
+{\pntext\f5\'B7\tab}After confirming the transfer, stop using the old wallet addresses.\par
+{\pntext\f5\'B7\tab}Use addresses generated by the new wallet for all future receiving activity.\par
+
+\pard\sa321\b\f0\fs48 7. Project Scope\par
+
+\pard\sa240\b0\f1\fs24 ColdAddr is designed exclusively for offline Bitcoin receiving-address generation and management.\par
+Core features:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720 BIP39 24-word English mnemonic generation.\par
+{\pntext\f5\'B7\tab}BIP84 Native SegWit receiving-address derivation.\par
+{\pntext\f5\'B7\tab}Bitcoin Mainnet address management.\par
+{\pntext\f5\'B7\tab}100 pre-generated consecutive receiving addresses.\par
+{\pntext\f5\'B7\tab}Local wallet-file storage.\par
+{\pntext\f5\'B7\tab}SHA-256 wallet identity fingerprint.\par
+{\pntext\f5\'B7\tab}Sensitive mnemonic memory handling and secure destruction / erasure.\par
+{\pntext\f5\'B7\tab}Linux and Windows native memory and random-number protection.\par
+
+\pard\sa321\b\f0\fs48 Official Specifications\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent0{\pntxtb\'B7}}\fi-720\li720\sa240\tx220\tx720\b0\f1\fs24 BIP39: {\cf0{\field{\*\fldinst{HYPERLINK https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki }}{\fldrslt{https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki\ul0\cf0}}}}\f1\fs24\par
+{\pntext\f5\'B7\tab}BIP32: {\cf0{\field{\*\fldinst{HYPERLINK https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki }}{\fldrslt{https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki\ul0\cf0}}}}\f1\fs24\par
+{\pntext\f5\'B7\tab}BIP44: {\cf0{\field{\*\fldinst{HYPERLINK https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki }}{\fldrslt{https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki\ul0\cf0}}}}\f1\fs24\par
+{\pntext\f5\'B7\tab}BIP84: {\cf0{\field{\*\fldinst{HYPERLINK https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki }}{\fldrslt{https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki\ul0\cf0}}}}\f1\fs24\par
+}
+ 
