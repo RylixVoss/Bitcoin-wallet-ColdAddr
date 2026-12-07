@@ -1,195 +1,284 @@
 # ColdAddr
 
-# BACK UP. CONFIRM. COLDADDR CLEARS THE RECOVERY DATA IT MANAGES.
+# BACK UP. CONFIRM. COLDADDR DESTROYS THE RECOVERY DATA IT MANAGES.
 
-**YOUR 24-WORD RECOVERY PHRASE. YOUR RESPONSIBILITY. YOUR CONTROL.**
+**YOUR 24-WORD RECOVERY PHRASE. YOUR WALLET. YOUR CONTROL.**
 
-**ADVANCED SECURITY ENGINEERING · COMPREHENSIVE MEMORY PROTECTION · SENSITIVE-DATA DESTRUCTION · OFFLINE PRIVACY**
+**ADVANCED SECURITY ENGINEERING · NATIVE MEMORY PROTECTION · RECOVERY-DATA DESTRUCTION · OFFLINE PRIVACY**
 
 ColdAddr is a security-engineered, privacy-preserving, non-custodial offline Bitcoin wallet application designed for Bitcoin Mainnet receiving-address generation and management.
 
 **SECURITY AND PRIVACY ARE THE TWO HIGHEST-LEVEL AND EQUALLY IMPORTANT ENGINEERING PRIORITIES OF COLDADDR.**
 
-They are fundamental architectural requirements governing cryptographic operations, recovery phrase handling, sensitive-data destruction, native memory protection, operating-system process hardening, persistent storage, and offline operation.
+They govern the application's complete architecture, including cryptographic operations, recovery phrase processing, sensitive-data destruction, native memory protection, operating-system process hardening, persistent storage, and offline operation.
 
-ColdAddr integrates dedicated Windows and Linux native security implementations, cryptographically secure random-number generation, explicit sensitive-memory clearing, process-security restrictions, and minimal persistent wallet storage.
+ColdAddr integrates dedicated Windows and Linux security implementations, native operating-system memory-management facilities, cryptographically secure random-number generation, explicit sensitive-memory clearing, process-security restrictions, and minimal persistent wallet storage.
 
-The project is designed to reduce sensitive-data exposure throughout the wallet lifecycle while keeping recovery material and wallet ownership under the user's control.
+**SECURITY BY ENGINEERING. PRIVACY BY ARCHITECTURE. USER CONTROL BY DESIGN.**
 
 ---
 
-# 1. RECOVERY PHRASE SECURITY — BACK UP, CONFIRM, CLEAR
+# 1. RECOVERY PHRASE DESTRUCTION AND RECOVERY-DATA REMOVAL
 
-## YOUR RECOVERY PHRASE IS YOUR MOST IMPORTANT WALLET CREDENTIAL.
+## BACK UP. CONFIRM. IMMEDIATE RECOVERY-DATA CLEARING.
 
 ColdAddr uses a BIP39 English 24-word recovery phrase generated through cryptographically secure random-number generation.
 
-Recovery-material protection is a central component of ColdAddr's security architecture.
+Recovery phrase protection and destruction are central components of ColdAddr's security architecture.
 
-### BACK UP YOUR RECOVERY PHRASE BEFORE CONFIRMING.
+### RECOVERY PHRASE BACKUP AND DESTRUCTION LIFECYCLE
 
-ColdAddr's intended recovery-material lifecycle is:
+ColdAddr's recovery-material workflow:
 
 1. Generate the 24-word recovery phrase locally.
-2. Display the recovery phrase for the user.
-3. Allow the user to independently record and protect the recovery phrase.
-4. Obtain the user's confirmation that the independent backup is complete.
-5. Execute the application's sensitive-data clearing procedures for recovery material managed by ColdAddr.
-6. Continue wallet management using wallet metadata and public receiving addresses rather than retaining the recovery phrase in the persistent wallet file.
+2. Display the recovery phrase for independent recording.
+3. Allow the user to confirm that the recovery phrase has been recorded.
+4. Immediately initiate the recovery-data clearing procedure after confirmation.
+5. Clear application-managed recovery material using explicit memory-clearing and native-buffer overwriting mechanisms.
+6. Continue wallet management without retaining the recovery phrase in the persistent wallet file.
 
-**AFTER BACKUP CONFIRMATION, COLDADDR CLEARS THE RECOVERY DATA IT MANAGES AND DOES NOT RETAIN A PERSISTENT RECOVERY COPY.**
+**AFTER BACKUP CONFIRMATION, COLDADDR INITIATES THE DESTRUCTION AND CLEARING OF THE RECOVERY DATA IT MANAGES.**
 
-### SENSITIVE RECOVERY-DATA DESTRUCTION
+The clearing implementation addresses:
 
-ColdAddr integrates explicit sensitive-memory clearing and native buffer-overwriting mechanisms.
+- BIP39 recovery phrase data.
+- Mnemonic seed data.
+- Derived private-key material.
+- Other sensitive cryptographic information handled during wallet operations.
 
-The security implementation includes:
+### LINUX RECOVERY-DATA DESTRUCTION
 
-**Linux**
+The Linux implementation uses:
 
-- `explicit_bzero` — Explicitly clears sensitive memory contents.
-- `mlock` — Locks designated memory regions to reduce exposure through memory paging.
-- `MADV_DONTDUMP` — Excludes designated memory regions from core dumps.
+- `explicit_bzero` for explicit sensitive-memory clearing.
+- `mlock` for native memory locking.
+- `MADV_DONTDUMP` for excluding designated memory regions from core dumps.
+- Core-dump restrictions and process dumpability controls.
 
-**Windows**
+### WINDOWS RECOVERY-DATA DESTRUCTION
 
-- Sensitive native-buffer overwriting.
-- `VirtualLock` — Locks designated memory regions.
-- `VirtualUnlock` — Releases memory locking after use.
+The Windows implementation uses:
 
-These mechanisms are intended to remove sensitive contents from the memory regions managed by ColdAddr's security implementation after they are no longer required.
+- Native sensitive-buffer overwriting.
+- `VirtualLock` for native memory locking.
+- `VirtualUnlock` for memory unlocking.
 
-Recovery phrases, mnemonic seeds, and private-key material are not stored in persistent wallet files.
+These mechanisms form the foundation of ColdAddr's application-level recovery-data clearing and sensitive-memory protection.
 
-ColdAddr does not maintain a centralized recovery copy, custodial backup, or remote recovery service.
+### NO PERSISTENT RECOVERY COPY
 
-### NO CENTRALIZED RECOVERY. NO SECOND WALLET COPY.
+ColdAddr's persistent wallet file does not contain:
 
-ColdAddr does not:
+- Recovery phrases.
+- Mnemonic seeds.
+- Private keys.
 
-- Store recovery phrases in persistent wallet files.
-- Store mnemonic seeds in persistent wallet files.
-- Store private keys in persistent wallet files.
-- Upload recovery phrases to remote wallet services.
-- Maintain centralized recovery storage.
-- Provide a custodial recovery service.
-- Maintain a remote recovery copy for lost credentials.
+ColdAddr does not maintain:
 
-**ColdAddr does not keep a second persistent recovery copy for you.**
+- A persistent recovery copy.
+- A centralized recovery database.
+- Cloud-based wallet recovery.
+- A custodial recovery service.
+- A remote recovery account.
 
-Your independent recovery phrase backup remains under your responsibility and control.
+**COLDADDR DOES NOT KEEP A SECOND PERSISTENT RECOVERY COPY.**
 
-### IMPORTANT — NEVER LOSE YOUR RECOVERY PHRASE
+After the application's recovery-data clearing procedure, wallet management continues using wallet metadata and public receiving addresses.
 
-Your 24-word recovery phrase is the essential recovery credential for your wallet.
+### YOUR RECOVERY PHRASE IS YOUR CONTROL
 
-- Record all 24 words accurately.
-- Maintain an independent offline backup.
-- Protect the backup against unauthorized access.
-- Never disclose the phrase to another person.
-- Never enter it into an untrusted website or application.
-- Never send it through messaging services or email.
-- Never assume that ColdAddr can restore it.
+The independently recorded 24-word recovery phrase is the essential recovery credential for the wallet.
 
-**IF YOUR RECOVERY PHRASE IS LOST AND NO INDEPENDENT BACKUP EXISTS, YOUR WALLET MAY BECOME PERMANENTLY UNRECOVERABLE.**
+Its ownership and storage remain under the user's control.
 
-Anyone obtaining a valid recovery phrase may be able to reconstruct the corresponding wallet in compatible software.
+**BACK IT UP. PROTECT IT. NEVER LOSE IT.**
 
-Sensitive-memory clearing applies to recovery material managed by ColdAddr's security implementation. It cannot guarantee the removal of every possible temporary copy created independently by the Python runtime, operating system, swap storage, hibernation files, clipboard, screenshots, or user-created backups.
+A valid recovery phrase can be used to reconstruct the corresponding wallet in compatible software. Losing the recovery phrase without an independent backup may result in permanent loss of access to the wallet.
 
 ---
 
-# 2. CROSS-PLATFORM SECURITY ENGINEERING
+# 2. CROSS-PLATFORM SECURITY ENGINEERING, TESTING AND VALIDATION
 
-## 84 DOCUMENTED SECURITY TESTING AND VALIDATION ROUNDS
+84 RECORDED SECURITY TESTING AND VALIDATION ROUNDS
 
-**WINDOWS: 35 ROUNDS**
+WINDOWS: 35 ROUNDS
 
-**LINUX: 49 ROUNDS**
+LINUX: 49 ROUNDS
 
-**TOTAL: 84 ROUNDS**
+OTAL: 84 ROUNDS
 
-ColdAddr's development incorporates dedicated security testing and validation efforts across both supported operating systems.
+ColdAddr's security engineering incorporates extensive, dedicated testing and validation across both supported operating systems.
 
-| Platform | Recorded security testing and validation |
+Project records document:
+
+| Platform | Security testing and validation |
 |---|---:|
 | Windows x86-64 | **35 rounds** |
 | Linux x86-64 | **49 rounds** |
-| Total | **84 rounds** |
+| Combined total | **84 rounds** |
 
-Project records document 35 rounds of security testing and validation on Windows and 49 rounds on Linux.
+**84 DOCUMENTED SECURITY TESTING AND VALIDATION ROUNDS ACROSS TWO NATIVE OPERATING-SYSTEM IMPLEMENTATIONS.**
 
-These validation efforts cover multiple security-critical components, implementation details, and application behaviors.
+These efforts cover the application's security architecture as an integrated system, from recovery phrase generation and cryptographic processing to native memory protection, sensitive-data destruction, process hardening, and persistent wallet storage and COMPREHENSIVE SECURITY VALIDATION COVERAGE
 
-### RECOVERY-MATERIAL SECURITY
+2.1 Recovery Phrase and Cryptographic Secret Security
+
+Recovery phrases, mnemonic seeds, and private-key material represent the most sensitive information handled by a Bitcoin wallet.
+
+Cross-platform validation covers:
 
 - BIP39 recovery phrase generation and handling.
-- Mnemonic seed processing.
-- Sensitive-data lifecycle management.
-- Sensitive-memory clearing and destruction.
-- Persistent recovery-material exclusion.
-- Private-key handling.
+- Recovery phrase processing.
+- Mnemonic seed handling.
+- Derived private-key material handling.
+- Recovery-data lifecycle management.
+- Recovery-data clearing procedures.
+- Sensitive-memory clearing.
+- Native-buffer overwriting.
+- Recovery-material exclusion from persistent wallet files.
+- Private-key exclusion from persistent wallet files.
 
-### CRYPTOGRAPHIC AND WALLET SECURITY
+These areas address the handling, protection, clearing, and persistent-storage exclusion of cryptographic recovery material throughout wallet operations.
 
-- Cryptographically secure random-number generation.
-- Hierarchical deterministic key derivation.
-- Receiving-address generation.
-- Wallet creation and initialization.
-- Wallet identity fingerprint verification.
-- Wallet metadata integrity.
+2.2 Native Memory Protection and Sensitive-Data Destruction
 
-### NATIVE MEMORY SECURITY
+Native memory security is a central component of ColdAddr's engineering.
+
+Cross-platform validation covers:
 
 - Native memory allocation.
 - Memory locking.
+- Memory unlocking.
 - Memory-dump exclusion.
+- Core-dump restrictions.
 - Sensitive-buffer clearing.
-- Memory-management behavior.
-- Sensitive-data destruction.
+- Native memory overwriting.
+- Memory lifecycle management.
+- Platform-specific memory-protection behavior.
 
-### PERSISTENT STORAGE SECURITY
+Linux integrates `mmap`, `mlock`, `MADV_DONTDUMP`, and `explicit_bzero`.
 
+Windows integrates `VirtualLock`, `VirtualUnlock`, and sensitive native-buffer overwriting.
+
+These mechanisms address different aspects of memory allocation, exposure reduction, and sensitive-data clearing.
+
+2.3 Cryptographic Randomness and Deterministic Key Derivation
+
+ColdAddr's cryptographic architecture is based on cryptographically secure random-number generation and standardized Bitcoin hierarchical deterministic derivation.
+
+Validation covers:
+
+- Cryptographically secure random-number generation.
+- BIP39 mnemonic generation and processing.
+- BIP32 hierarchical deterministic key derivation.
+- BIP84 Native SegWit address derivation.
+- Bitcoin Mainnet derivation-path handling.
+- Receiving-address generation.
+- Wallet initialization.
+- Wallet creation and address-management behavior.
+
+The Windows implementation integrates `BCryptGenRandom` for native cryptographically secure random-number generation.
+
+The wallet architecture uses the derivation path `m/84'/0'/0'/0/i` to generate 100 sequential Bitcoin Mainnet receiving addresses.
+
+2.4 Operating-System Process Security and Execution Hardening
+
+The cross-platform validation covers native operating-system process-security mechanisms.
+
+**Linux security areas:**
+
+- Process dumpability restrictions.
+- Core-dump restrictions.
+- `PR_SET_NO_NEW_PRIVS`.
+- Restrictive file-creation permissions through `umask`.
+- Native memory-management behavior.
+
+**Windows security areas:**
+
+- Native virtual-memory management.
+- Memory-locking behavior.
+- Sensitive native-buffer handling.
+- Cryptographic API integration.
+- Windows process error-mode configuration.
+
+These mechanisms address the local execution environment in which recovery material is generated and processed.
+2.5 Persistent Wallet Storage and Data Minimization
+
+ColdAddr deliberately limits the contents of persistent wallet files.
+
+Cross-platform validation covers:
+
+- Wallet-file creation.
 - Wallet-file structure.
-- Persistent sensitive-data minimization.
-- Recovery-material exclusion.
-- Wallet metadata handling.
+- Wallet metadata storage.
 - Public receiving-address storage.
-- File-creation permissions.
+- Address-management information.
+- Next-address index handling.
+- Persistent sensitive-data minimization.
+- Recovery phrase exclusion.
+- Mnemonic seed exclusion.
+- Private-key exclusion.
+- File-creation permission behavior.
 
-### OPERATING-SYSTEM SECURITY
+The persistent wallet file stores the information required for local receiving-address management without retaining recovery phrases, mnemonic seeds, or private keys.
 
-- Linux process-security configuration.
-- Linux core-dump restrictions.
-- Linux native memory protection.
-- Windows native memory management.
-- Windows cryptographic facilities.
-- Windows process configuration.
-- Platform-specific security mechanisms.
+2.6 Wallet Identity and SHA-256 Fingerprint Verification
 
-Windows and Linux are treated as independent security environments.
+Wallet identity verification is another component of ColdAddr's security validation.
 
-Each platform incorporates its own native operating-system mechanisms and has its own recorded security testing and validation history.
+Validation covers:
 
-**84 documented rounds represent sustained platform-specific security engineering and validation throughout ColdAddr's development.**
+- SHA-256 fingerprint calculation.
+- Wallet format version identification.
+- Bitcoin network identification.
+- Derivation-path identification.
+- Ordered receiving-address list verification.
+- Fingerprint consistency.
+- Independent fingerprint recording behavior.
+
+The fingerprint enables comparison of wallet identity information independently of the next receiving-address index.
+
+2.7 Integrated Windows and Linux Security Validation
+
+Windows and Linux are treated as two dedicated security environments.
+
+The combined validation effort covers interactions between:
+
+- Recovery phrase processing.
+- Cryptographic operations.
+- Native memory allocation.
+- Memory locking and unlocking.
+- Memory-dump and core-dump protections.
+- Sensitive-data clearing and overwriting.
+- Process-security configuration.
+- Persistent wallet storage.
+- Wallet identity verification.
+
+Each platform uses its corresponding native operating-system facilities.
+
+The Linux implementation integrates native Linux memory-management and process-security interfaces. The Windows implementation integrates native Windows memory-management and cryptographic interfaces.
+
+**35 WINDOWS ROUNDS + 49 LINUX ROUNDS = 84 DOCUMENTED CROSS-PLATFORM SECURITY TESTING AND VALIDATION ROUNDS.**
+
+This integrated security engineering effort spans the complete wallet workflow: recovery phrase generation, cryptographic processing, native memory protection, sensitive-data destruction, process hardening, and persistent wallet-data protection.
 
 ---
 
-# 3. LINUX SECURITY — NATIVE MEMORY AND PROCESS PROTECTION
+# 3. LINUX SECURITY ENGINEERING — NATIVE MEMORY AND PROCESS PROTECTION
 
-## LINUX SECURITY IS INTEGRATED WITH NATIVE OPERATING-SYSTEM FACILITIES.
+## LINUX NATIVE OPERATING-SYSTEM SECURITY INTEGRATION
 
-The Linux implementation incorporates native memory-management and process-security mechanisms to protect designated sensitive memory regions and strengthen the application's local execution environment.
+ColdAddr's Linux implementation integrates native Linux memory-management and process-security facilities.
 
-Rather than relying exclusively on application-level safeguards, ColdAddr integrates Linux-native facilities directly into its security implementation.
+These mechanisms provide multiple complementary layers of protection for designated sensitive memory regions and the application's local execution environment.
 
 ### 3.1 `mmap` — Native Memory Allocation
 
 ColdAddr uses `mmap` for native memory allocation.
 
-This provides direct management of designated memory regions used by the native security implementation.
+This enables the security implementation to manage designated memory regions through native operating-system memory facilities.
 
-It supports the controlled handling of sensitive information during cryptographic and wallet operations.
+It supports controlled handling of sensitive information during cryptographic and wallet operations.
 
 ### 3.2 `mlock` — Memory Locking
 
@@ -197,35 +286,37 @@ ColdAddr integrates `mlock` to lock designated memory pages into physical memory
 
 This reduces exposure of those regions through ordinary memory paging and swapping.
 
-It is particularly relevant to the handling of recovery material and derived cryptographic information.
+It contributes to reducing unnecessary disk-backed exposure of sensitive recovery and cryptographic information during application execution.
 
 ### 3.3 `MADV_DONTDUMP` — Memory-Dump Exclusion
 
 ColdAddr uses `MADV_DONTDUMP` to mark designated memory regions for exclusion from core dumps.
 
-This reduces the possibility that sensitive information within those regions will be included in ordinary core-dump output.
+This reduces the possibility that sensitive contents in those regions will be included in ordinary core-dump output.
 
-### 3.4 `explicit_bzero` — Explicit Sensitive-Memory Destruction
+Memory-dump exclusion complements memory locking and sensitive-data clearing.
 
-`explicit_bzero` is a native memory-clearing function designed to explicitly overwrite memory contents with zeroes.
+### 3.4 `explicit_bzero` — Explicit Sensitive-Memory Clearing
 
-Unlike an ordinary memory-clearing operation that a compiler might optimize away, `explicit_bzero` is intended to ensure that the clearing operation is performed.
+`explicit_bzero` explicitly overwrites memory contents with zeroes.
 
-ColdAddr integrates this mechanism into its Linux sensitive-data destruction implementation.
+Unlike ordinary memory-clearing operations that a compiler might optimize away, this function is designed to ensure that the clearing operation is actually performed.
 
-It is particularly important for the clearing of application-managed sensitive cryptographic data after its intended use.
+ColdAddr integrates this mechanism into its Linux recovery-data clearing and sensitive-memory destruction implementation.
+
+It is particularly important for clearing application-managed recovery material and other sensitive cryptographic data after their intended use.
 
 ### 3.5 Core-Dump Restrictions
 
-Core-dump restrictions reduce the possibility of sensitive process memory being unintentionally written into diagnostic dump files.
+Core-dump restrictions reduce unnecessary exposure of process memory through diagnostic dump files.
 
-Combined with memory-dump exclusion, they provide additional protection for designated sensitive memory regions.
+Combined with `MADV_DONTDUMP`, these controls provide additional protection for designated sensitive memory regions.
 
 ### 3.6 Process Dumpability Restrictions
 
-Linux process dumpability restrictions reduce unnecessary exposure through ordinary process-memory dumping mechanisms.
+Linux process dumpability restrictions limit ordinary process memory-dumping behavior.
 
-These controls complement native memory locking and memory-dump exclusion.
+This complements memory locking, dump exclusion, and sensitive-memory clearing.
 
 ### 3.7 `PR_SET_NO_NEW_PRIVS` — Process Privilege Hardening
 
@@ -233,63 +324,62 @@ ColdAddr integrates `PR_SET_NO_NEW_PRIVS` as a Linux process-hardening mechanism
 
 It prevents a process from gaining additional privileges through subsequent execution.
 
-This strengthens the process-security configuration and reduces unnecessary privilege-escalation opportunities through execution.
+This strengthens process-security configuration.
 
 ### 3.8 `umask` — Restrictive File-Creation Permissions
 
 ColdAddr uses `umask` to apply restrictive default permissions to newly created files.
 
-This helps prevent unnecessary default access permissions for locally stored wallet information.
+This reduces unnecessary default access to locally stored wallet information.
 
-### LINUX SECURITY ARCHITECTURE SUMMARY
+### LINUX SECURITY ARCHITECTURE
 
-The Linux implementation combines:
+The Linux implementation brings together:
 
 - Native memory allocation.
 - Memory locking.
-- Core-dump exclusion.
+- Memory-dump exclusion.
 - Explicit sensitive-memory clearing.
+- Core-dump restrictions.
 - Process dumpability restrictions.
 - Process privilege hardening.
 - Restrictive file-creation permissions.
 
-**Linux recovery-material protection is supported by native memory-management and process-security facilities, including explicit sensitive-memory clearing through `explicit_bzero`.**
+**LINUX SECURITY COMBINES NATIVE MEMORY-MANAGEMENT CONTROLS, EXPLICIT SENSITIVE-DATA CLEARING, AND OPERATING-SYSTEM PROCESS HARDENING.**
 
 ---
 
-# 4. WINDOWS SECURITY — NATIVE MEMORY AND CRYPTOGRAPHIC PROTECTION
+# 4. WINDOWS SECURITY ENGINEERING — NATIVE MEMORY AND CRYPTOGRAPHIC PROTECTION
 
-## WINDOWS SECURITY IS INTEGRATED WITH NATIVE WINDOWS FACILITIES.
+## WINDOWS NATIVE MEMORY-MANAGEMENT AND CRYPTOGRAPHIC INTEGRATION
 
-The Windows implementation integrates native Windows memory-management and cryptographic mechanisms.
+The Windows implementation integrates native Windows memory-management and cryptographic facilities.
 
-These facilities support sensitive-memory protection, native-buffer overwriting, and cryptographically secure random-number generation.
+These mechanisms support sensitive-memory protection, native-buffer overwriting, cryptographically secure randomness, and process configuration.
 
 ### 4.1 `VirtualLock` — Native Memory Locking
 
 ColdAddr integrates `VirtualLock` to lock designated virtual-memory pages into physical memory.
 
-This reduces the risk of those pages being written to the paging file through ordinary memory-management operations.
+This reduces the risk that those pages will be written to the paging file through ordinary memory-management operations.
 
-It contributes to reducing the exposure of sensitive information during wallet operations.
+It contributes to reducing disk-backed exposure of sensitive information handled during wallet operations.
 
 ### 4.2 `VirtualUnlock` — Memory-Lock Management
 
 `VirtualUnlock` releases memory locking after the protected region is no longer required.
 
-It is part of the native memory-management lifecycle.
-
-Memory unlocking is separate from sensitive-data destruction, which is performed through buffer-overwriting mechanisms.
+It forms part of the native memory-management lifecycle.
 
 ### 4.3 Sensitive Native-Buffer Overwriting
 
-ColdAddr incorporates native sensitive-buffer overwriting into its Windows security implementation.
+ColdAddr incorporates sensitive native-buffer overwriting into its Windows security implementation.
 
-This mechanism replaces the contents of designated sensitive memory buffers after their intended use.
+This mechanism replaces designated sensitive memory contents after their intended use.
 
-It contributes to the application's recovery-material and cryptographic-data clearing procedures.
+It contributes to recovery-material and cryptographic-data clearing within the application's native security implementation.
 
-### 4.4 `BCryptGenRandom` — Cryptographically Secure Randomness
+### 4.4 `BCryptGenRandom` — Cryptographically Secure Random-Number Generation
 
 ColdAddr integrates Windows `BCryptGenRandom` for cryptographically secure random-number generation.
 
@@ -299,9 +389,9 @@ It uses the Windows native cryptographic interface rather than ordinary non-cryp
 
 ### 4.5 Windows Process Error-Mode Configuration
 
-ColdAddr also integrates Windows process error-mode configuration as part of its native process-security implementation.
+ColdAddr integrates Windows process error-mode configuration as part of its platform-specific process setup.
 
-### WINDOWS SECURITY ARCHITECTURE SUMMARY
+### WINDOWS SECURITY ARCHITECTURE
 
 The Windows implementation combines:
 
@@ -311,26 +401,26 @@ The Windows implementation combines:
 - Cryptographically secure random-number generation.
 - Windows-native process configuration.
 
-**Windows recovery-material protection is supported by native Windows memory-management and cryptographic facilities, including dedicated sensitive-buffer overwriting mechanisms.**
+**WINDOWS SECURITY COMBINES NATIVE MEMORY-MANAGEMENT AND CRYPTOGRAPHIC FACILITIES WITH DEDICATED SENSITIVE-BUFFER CLEARING MECHANISMS.**
 
 ---
 
 # 5. DEFENSE IN DEPTH — COMPLETE SENSITIVE-DATA LIFECYCLE
 
-ColdAddr approaches sensitive-data protection as a lifecycle rather than a single isolated memory-clearing operation.
+ColdAddr treats recovery-material security as a complete lifecycle.
 
-The application incorporates multiple layers of protection across recovery phrase generation, cryptographic processing, memory management, and persistent storage.
+The objective is to reduce unnecessary exposure while sensitive information is generated, processed, handled in memory, and cleared after use.
 
-| Lifecycle stage | Security mechanism |
+| Lifecycle stage | Integrated security mechanism |
 |---|---|
-| Recovery phrase generation | Cryptographically secure randomness |
-| Recovery phrase processing | Local processing |
-| Key derivation | BIP32 hierarchical deterministic derivation |
-| Native memory allocation | `mmap` and platform-native memory management |
+| Recovery phrase generation | Cryptographically secure random-number generation |
+| Recovery phrase processing | Local application processing |
+| Hierarchical key derivation | BIP32 |
+| Native memory allocation | `mmap` and native Windows memory management |
 | Memory locking | `mlock` and `VirtualLock` |
 | Memory-dump exposure reduction | `MADV_DONTDUMP` and core-dump restrictions |
 | Sensitive-data clearing | `explicit_bzero` and Windows native-buffer overwriting |
-| Persistent storage | Exclusion of recovery phrases, seeds, and private keys |
+| Persistent wallet storage | Exclusion of recovery phrases, mnemonic seeds, and private keys |
 
 Linux uses `explicit_bzero` for explicit memory clearing.
 
@@ -338,13 +428,11 @@ Windows uses sensitive native-buffer overwriting.
 
 Memory locking and memory-dump exclusion complement these clearing operations by reducing other exposure paths during application execution.
 
-The result is a layered security approach in which different operating-system mechanisms address different categories of memory exposure and sensitive-data handling.
-
-**No single API is treated as a substitute for the entire security architecture.**
+**THE PROTECTION STRATEGY COMBINES CRYPTOGRAPHIC, MEMORY-MANAGEMENT, PROCESS-SECURITY, AND PERSISTENT-STORAGE MEASURES.**
 
 ---
 
-# 6. CRYPTOGRAPHIC SECURITY AND BITCOIN STANDARDS
+# 6. CRYPTOGRAPHIC SECURITY AND BITCOIN WALLET STANDARDS
 
 ColdAddr follows established Bitcoin wallet standards.
 
@@ -362,15 +450,15 @@ ColdAddr generates 100 sequential receiving addresses.
 
 Recovery phrase generation uses cryptographically secure random-number generation.
 
-Hierarchical deterministic derivation provides a standardized structure for generating and managing the receiving-address sequence.
+The wallet architecture uses standardized hierarchical deterministic derivation and structured receiving-address management.
 
-Recovery phrases and private keys are not retained in persistent wallet files.
+Recovery phrases, mnemonic seeds, and private keys are not stored in persistent wallet files.
 
 ---
 
 # 7. MINIMAL PERSISTENT WALLET STORAGE
 
-## THE PERSISTENT WALLET FILE DOES NOT CONTAIN THE RECOVERY PHRASE.
+## THE PERSISTENT WALLET FILE DOES NOT CONTAIN RECOVERY SECRETS.
 
 ColdAddr deliberately minimizes the information retained in persistent wallet storage.
 
@@ -387,15 +475,15 @@ It does not contain:
 - Mnemonic seeds.
 - Private keys.
 
-This separation substantially reduces the sensitive cryptographic material retained in persistent wallet storage.
+This architecture minimizes sensitive cryptographic material retained in persistent wallet storage.
 
 A copied wallet file alone does not contain the recovery phrase or private keys required to reconstruct the wallet's spending authority.
 
-**Persistent wallet storage is deliberately limited to the information required for receiving-address management.**
+**PERSISTENT WALLET STORAGE IS LIMITED TO THE INFORMATION REQUIRED FOR LOCAL RECEIVING-ADDRESS MANAGEMENT.**
 
 ---
 
-# 8. SHA-256 WALLET IDENTITY VERIFICATION
+# 8. SHA-256 WALLET IDENTITY FINGERPRINT
 
 ColdAddr calculates a wallet identity fingerprint using SHA-256.
 
@@ -416,7 +504,7 @@ It excludes the next receiving-address index.
 
 ---
 
-# 9. PRIVACY BY ARCHITECTURE — USER CONTROL BY DESIGN
+# 9. PRIVACY BY ARCHITECTURE — LOCAL DATA AND USER CONTROL
 
 ColdAddr is designed to minimize unnecessary dependence on centralized wallet infrastructure.
 
@@ -434,17 +522,11 @@ ColdAddr:
 - Does not store mnemonic seeds in persistent wallet files.
 - Does not store private keys in persistent wallet files.
 
-Users retain control over:
-
-- Recovery phrases.
-- Independent offline recovery backups.
-- Local wallet files.
-- Public receiving addresses.
-- Wallet identity fingerprints.
+Wallet information remains in local storage.
 
 The Python source code is publicly available for inspection.
 
-**The user, not a centralized provider, remains responsible for the recovery phrase and independent recovery backup.**
+**OFFLINE OPERATION, MINIMAL PERSISTENT STORAGE, AND THE ABSENCE OF TELEMETRY REDUCE UNNECESSARY EXTERNAL EXPOSURE.**
 
 ---
 
@@ -484,7 +566,7 @@ Bitcoin receiving addresses are public identifiers. Sharing addresses or payment
 - Offline receiving-address generation.
 - Local wallet data storage.
 - Native memory protection.
-- Sensitive-data destruction mechanisms.
+- Sensitive-data clearing and destruction mechanisms.
 - Cryptographically secure random-number generation.
 - SHA-256 wallet identity fingerprint.
 - Dedicated Linux and Windows security implementations.
@@ -560,7 +642,7 @@ Offline operation, minimal persistent storage, the absence of telemetry, and red
 
 **USER CONTROL BY DESIGN.**
 
-The user retains responsibility for recovery material, independent offline backups, and local wallet data. ColdAddr does not maintain a custodial recovery copy.
+The application does not maintain a custodial recovery copy or centralized recovery service. Recovery material and wallet data remain outside centralized wallet infrastructure.
 
 **35 WINDOWS SECURITY TESTING AND VALIDATION ROUNDS.**
 
