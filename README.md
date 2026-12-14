@@ -1,6 +1,7 @@
 # ColdAddr
 
 An offline, non-custodial Bitcoin wallet for generating and managing receiving addresses.
+The recovery phrase will be destroyed or erased after the user confirms that it has been saved.
 
 ## Security Engineering
 
@@ -47,6 +48,7 @@ An offline, non-custodial Bitcoin wallet for generating and managing receiving a
 # ColdAddr
 
 离线、非托管比特币钱包，用于生成和管理接收地址。
+恢复短语在用户确认保存好后会被销毁、抹除。
 
 ## 安全工程
 
