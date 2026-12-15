@@ -1,7 +1,8 @@
 # ColdAddr
 
 An offline, non-custodial Bitcoin wallet for generating and managing receiving addresses.
-The Private Key will be destroyed or erased after the user confirms that it has been saved.
+
+Once the user confirms their seed phrase has been backed up, all private keys are completely destroyed and permanently deleted from the device.
 
 ## Security Engineering
 
@@ -48,7 +49,7 @@ The Private Key will be destroyed or erased after the user confirms that it has 
 # 冷地址
 
 离线、非托管比特币钱包，用于生成和管理接收地址。
-私钥在用户确认保存好后会被销毁、抹除。
+助记词在用户确认保存好后私钥会被销毁、抹除、彻底销毁。
 
 ## 安全工程
 
