@@ -45,7 +45,7 @@ The recovery phrase will be destroyed or erased after the user confirms that it 
 
 - Windows x86-64
 - Linux x86-64
-# ColdAddr
+# 冷地址
 
 离线、非托管比特币钱包，用于生成和管理接收地址。
 恢复短语在用户确认保存好后会被销毁、抹除。
